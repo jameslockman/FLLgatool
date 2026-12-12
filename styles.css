@@ -226,6 +226,9 @@ header h1 {
     background: #6c757d;
     color: white;
     padding: 10px 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
 }
 
 .btn-nav:hover:not(:disabled) {
@@ -260,7 +263,7 @@ header h1 {
     padding: 20px;
     background: #f8f9fa;
     border-radius: 8px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 15px;
 }
 
@@ -316,6 +319,41 @@ header h1 {
     font-size: 18px;
     font-weight: 600;
     color: #495057;
+    white-space: nowrap;
+}
+
+@media (min-width: 769px) and (max-width: 900px) {
+    .match-navigation {
+        gap: 10px;
+    }
+
+    .match-selector {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .btn-nav {
+        flex-shrink: 0;
+        width: auto;
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .btn-nav-label,
+    .match-selector label {
+        display: none;
+    }
+
+    .match-dropdown {
+        flex: 1;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .match-counter {
+        flex-shrink: 0;
+        font-size: 14px;
+    }
 }
 
 .match-details {
@@ -703,17 +741,39 @@ header h1 {
     }
 
     .match-navigation {
-        flex-direction: column;
-        gap: 15px;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 10px;
     }
 
     .match-selector {
-        width: 100%;
-        justify-content: space-between;
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 0;
+    }
+
+    .btn-nav {
+        flex-shrink: 0;
+        width: auto;
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .btn-nav-label,
+    .match-selector label {
+        display: none;
     }
 
     .match-dropdown {
         flex: 1;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .match-counter {
+        flex-shrink: 0;
+        font-size: 14px;
+        white-space: nowrap;
     }
     
     .team-list-header {
@@ -789,12 +849,41 @@ header h1 {
     }
     
     .btn-nav {
-        padding: 8px 12px;
+        flex-shrink: 0;
+        width: auto;
+        padding: 8px;
         font-size: 12px;
+    }
+
+    .match-navigation {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 6px;
+    }
+
+    .btn-nav-label,
+    .match-selector label {
+        display: none;
+    }
+
+    .match-selector {
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 0;
+    }
+
+    .match-dropdown {
+        flex: 1;
+        width: 100%;
+        min-width: 0;
+        padding: 6px 4px;
+        font-size: 11px;
     }
     
     .match-counter {
-        font-size: 14px;
+        flex-shrink: 0;
+        font-size: 12px;
+        white-space: nowrap;
     }
     
     .success-message {

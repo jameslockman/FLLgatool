@@ -95,7 +95,10 @@
         <div id="matchesTab" class="tab-content">
             <div id="scheduleView" class="schedule-view hidden">
                 <div class="match-navigation">
-                    <button id="prevBtn" class="btn btn-nav">← Previous Match</button>
+                    <button id="prevBtn" class="btn btn-nav" aria-label="Previous Match" title="Previous Match">
+                        <span aria-hidden="true">←</span>
+                        <span class="btn-nav-label">Previous Match</span>
+                    </button>
                     <div class="match-selector">
                         <label for="matchSelect">Match:</label>
                         <select id="matchSelect" class="match-dropdown">
@@ -105,7 +108,10 @@
                     <div class="match-counter">
                         <span id="matchNumber">1</span> of <span id="totalMatches">0</span>
                     </div>
-                    <button id="nextBtn" class="btn btn-nav">Next Match →</button>
+                    <button id="nextBtn" class="btn btn-nav" aria-label="Next Match" title="Next Match">
+                        <span class="btn-nav-label">Next Match</span>
+                        <span aria-hidden="true">→</span>
+                    </button>
                 </div>
 
                 <div id="matchDetails" class="match-details">

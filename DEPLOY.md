@@ -17,11 +17,19 @@
 2. **Enable GitHub Pages**:
    - Go to your repository on GitHub
    - Click **Settings** → **Pages**
-   - Under "Source", select **main** branch and **/ (root)** folder
-   - Click **Save**
+   - Under "Build and deployment", set "Source" to **GitHub Actions**
    - Your site will be available at: `https://YOUR_USERNAME.github.io/FLLgatool/`
 
-3. **That's it!** Your app is now live and accessible via the web.
+3. **Deploy**:
+   - The single [Pages workflow](.github/workflows/deploy.yml) runs on pushes to
+     `main`, or manually from the **Actions** tab.
+   - It creates the API key configuration and deploys through the `github-pages`
+     environment. Deployments are serialized without cancelling an active deployment.
+   - The deployment actions use Node.js 24 natively, including the nested artifact
+     uploader, and the workflow installs Node.js 24.
+   - Do not add another Pages deployment workflow for the same push: overlapping
+     deployments can fail or publish a different artifact without the configuration.
+   - Wait for the workflow to succeed before checking your live site.
 
 ## Option 2: Netlify (Easy Drag & Drop)
 

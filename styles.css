@@ -901,3 +901,16 @@ header h1 {
     }
 }
 
+@media (max-width: 900px) {
+    .match-navigation .btn-nav {
+        flex: 1 0 44px;
+        min-width: 44px;
+        justify-content: center;
+    }
+
+    .match-navigation .match-selector {
+        flex: 0 1 200px;
+        width: 200px;
+    }
+}
+

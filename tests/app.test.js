@@ -6,18 +6,21 @@ const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8');
 
-function loadSettings(search, savedSettings = {}) {
+function loadSettings(search, savedSettings = {}, configuration = {}) {
     const fields = {
         sheetUrl: { value: '' },
         apiKey: { value: '', type: 'password' },
-        toggleApiKeyBtn: { setAttribute() {} }
+        toggleApiKeyBtn: { setAttribute() {} },
+        apiKeyGroup: { style: {} }
     };
     const context = vm.createContext({
         URLSearchParams,
-        window: { location: { search } },
+        window: { location: { search }, ...configuration },
+        console: { log() {} },
         document: {
             addEventListener() {},
-            getElementById: id => fields[id]
+            getElementById: id => fields[id],
+            querySelector: () => null
         },
         localStorage: {
             getItem: key => savedSettings[key] ?? null,
@@ -72,6 +75,44 @@ test('no parameter and no saved settings leave the sheet URL empty', () => {
     const { viewer, fields } = loadSettings('');
     assert.equal(fields.sheetUrl.value, '');
     assert.equal(viewer.sheetUrl, '');
+    assert.equal(fields.toggleApiKeyBtn.hidden, true);
+});
+
+test('browser-configured key appears masked and editable without overwriting later edits', () => {
+    const { viewer, fields } = loadSettings('', {}, { API_KEY: 'configured-key' });
+    viewer.checkProxyAvailability();
+    assert.equal(fields.apiKey.value, 'configured-key');
+    assert.equal(fields.apiKey.type, 'password');
+    assert.equal(fields.apiKeyGroup.style.display, '');
+    assert.equal(fields.toggleApiKeyBtn.hidden, false);
+    fields.apiKey.value = 'replacement-key';
+    viewer.checkProxyAvailability();
+    assert.equal(fields.apiKey.value, 'replacement-key');
+    fields.apiKey.value = '';
+    viewer.updateApiKeyToggle();
+    viewer.checkProxyAvailability();
+    assert.equal(fields.apiKey.value, '');
+    assert.equal(fields.toggleApiKeyBtn.hidden, true);
+});
+
+test('saved user key takes precedence over browser-configured key', () => {
+    const { viewer, fields } = loadSettings('', { fll_api_key: 'saved-key' }, {
+        API_KEY: 'configured-key'
+    });
+    viewer.checkProxyAvailability();
+    assert.equal(fields.apiKey.value, 'saved-key');
+    assert.equal(fields.apiKeyGroup.style.display, '');
+    assert.equal(fields.toggleApiKeyBtn.hidden, false);
+});
+
+test('proxy mode keeps the key field hidden and does not populate a configured key', () => {
+    const { viewer, fields } = loadSettings('', {}, {
+        API_PROXY_URL: '/api/sheets',
+        API_KEY: 'configured-key'
+    });
+    viewer.checkProxyAvailability();
+    assert.equal(fields.apiKeyGroup.style.display, 'none');
+    assert.equal(fields.apiKey.value, '');
     assert.equal(fields.toggleApiKeyBtn.hidden, true);
 });
 

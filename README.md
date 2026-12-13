@@ -4,11 +4,25 @@ A slim game announcer tool UI for FLL, using Google Sheets as a data source.
 ## Features
 
 - **Simple URL Input**: Enter your Google Sheet URL to load tournament schedule data
-- **Match Navigation**: Navigate between matches with Previous/Next buttons
+- **Match Navigation**: Navigate between matches with Previous/Next buttons; compact layouts prioritize wider arrow buttons over the match dropdown
 - **Clean Display**: Formatted view showing team details for each match
 - **Public & Private Sheets**: Works with both public sheets (CSV) and private sheets (API key)
 
 ## Usage
+
+### Pre-fill the Google Sheet URL
+
+Add a `sheetUrl` query parameter to the viewer URL:
+
+```text
+https://your-viewer.example/?sheetUrl=https%3A%2F%2Fdocs.google.com%2Fspreadsheets%2Fd%2FYOUR_SHEET_ID%2Fedit%23gid%3D0
+```
+
+Use `encodeURIComponent(sheetUrl)` to encode the complete Google Sheet URL,
+including any query parameters or `#gid` fragment. The provided URL overrides the
+saved sheet URL in the input field. Click **Load Data** to load it and save it for
+future visits; opening the link does not automatically load data or change saved
+settings. If `sheetUrl` is missing or blank, the saved URL is used as before.
 
 ### For Public Sheets (No API Key Required)
 
@@ -27,6 +41,13 @@ A slim game announcer tool UI for FLL, using Google Sheets as a data source.
 4. Paste your API key into the API Key field
 5. Click "Load Schedule" to fetch and display the data
 6. Use the navigation buttons to move between matches
+
+The API key is masked by default. **Show API Key** appears only when the Settings
+field contains a key, including a saved key. Click it to reveal and edit the key,
+then **Hide API Key** to mask it again. Clearing the field hides the button and
+restores masking. Toggling visibility does not change the key or its saved value;
+editing the key saves it when the field loses focus. The field and button remain
+hidden when an API key or proxy is configured by the application.
 
 ## Getting a Google Sheets API Key
 

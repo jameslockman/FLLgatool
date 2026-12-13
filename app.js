@@ -192,6 +192,17 @@ class TournamentScheduleViewer {
         document.getElementById('apiKey').addEventListener('change', (e) => {
             this.saveApiKey(e.target.value);
         });
+        document.getElementById('apiKey').addEventListener('input', () => {
+            this.updateApiKeyToggle();
+        });
+
+        document.getElementById('toggleApiKeyBtn').addEventListener('click', (e) => {
+            const apiKeyInput = document.getElementById('apiKey');
+            const reveal = apiKeyInput.type === 'password';
+            apiKeyInput.type = reveal ? 'text' : 'password';
+            e.currentTarget.textContent = reveal ? 'Hide API Key' : 'Show API Key';
+            e.currentTarget.setAttribute('aria-pressed', String(reveal));
+        });
 
         // Team search
         document.getElementById('teamSearch').addEventListener('input', (e) => {
@@ -240,11 +251,24 @@ class TournamentScheduleViewer {
             this.apiKey = savedApiKey;
         }
 
-        // Load saved sheet URL
-        const savedSheetUrl = localStorage.getItem('fll_sheet_url');
-        if (savedSheetUrl) {
-            document.getElementById('sheetUrl').value = savedSheetUrl;
-            this.sheetUrl = savedSheetUrl;
+        const parameterSheetUrl = new URLSearchParams(window.location.search).get('sheetUrl');
+        const sheetUrl = (parameterSheetUrl && parameterSheetUrl.trim()) ||
+            localStorage.getItem('fll_sheet_url');
+        if (sheetUrl) {
+            document.getElementById('sheetUrl').value = sheetUrl;
+            this.sheetUrl = sheetUrl;
+        }
+        this.updateApiKeyToggle();
+    }
+
+    updateApiKeyToggle() {
+        const apiKeyInput = document.getElementById('apiKey');
+        const toggleButton = document.getElementById('toggleApiKeyBtn');
+        toggleButton.hidden = !apiKeyInput.value.trim();
+        if (toggleButton.hidden) {
+            apiKeyInput.type = 'password';
+            toggleButton.textContent = 'Show API Key';
+            toggleButton.setAttribute('aria-pressed', 'false');
         }
     }
 

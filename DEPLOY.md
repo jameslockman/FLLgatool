@@ -30,6 +30,9 @@
    - Do not add another Pages deployment workflow for the same push: overlapping
      deployments can fail or publish a different artifact without the configuration.
    - Wait for the workflow to succeed before checking your live site.
+   - When updating application JavaScript, change the `v` token on the `app.js`
+     script URL in [index.html](index.html) so browsers request the new version.
+     If an already-open page still shows old behavior, hard-refresh it.
 
 ## Option 2: Netlify (Easy Drag & Drop)
 

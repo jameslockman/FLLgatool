@@ -8,6 +8,7 @@ class TournamentScheduleViewer {
         this.sheetData = null;
         this.sheetUrl = '';
         this.apiKey = '';
+        this.configuredApiKeyLoaded = false;
         
         this.initializeEventListeners();
         this.loadSavedSettings();
@@ -116,8 +117,18 @@ class TournamentScheduleViewer {
 
     checkProxyAvailability() {
         // Check if API proxy or API key is configured
-        const hasApiKey = window.API_PROXY_URL || window.API_KEY;
+        const hasApiKey = Boolean(window.API_PROXY_URL || window.API_KEY);
         const apiKeyGroup = document.getElementById('apiKeyGroup');
+
+        if (!window.API_PROXY_URL && window.API_KEY && !this.configuredApiKeyLoaded) {
+            const apiKeyInput = document.getElementById('apiKey');
+            if (!apiKeyInput.value) {
+                apiKeyInput.value = window.API_KEY;
+                this.apiKey = window.API_KEY;
+            }
+            this.configuredApiKeyLoaded = true;
+            this.updateApiKeyToggle();
+        }
         
         console.log('Checking API key availability:', {
             hasApiKey,
@@ -127,10 +138,9 @@ class TournamentScheduleViewer {
         });
         
         if (hasApiKey) {
-            // Hide API key field group if proxy or injected key is available
+            // Proxy keys stay server-side; browser-configured keys can be edited.
             if (apiKeyGroup) {
-                apiKeyGroup.style.display = 'none';
-                console.log('API key field hidden');
+                apiKeyGroup.style.display = window.API_PROXY_URL ? 'none' : '';
             }
             
             // Update info text (but preserve load status if it exists)
@@ -143,7 +153,7 @@ class TournamentScheduleViewer {
                 if (!existingHTML.includes('API key is configured')) {
                     const apiKeyMsg = window.API_PROXY_URL 
                         ? '<p><strong>API key is configured server-side.</strong> Just enter your Google Sheet URL and click "Load Data".</p>'
-                        : '<p><strong>API key is configured.</strong> Just enter your Google Sheet URL and click "Load Data".</p>';
+                        : '<p><strong>API key is configured.</strong> You can reveal or replace it in Settings. Enter your Google Sheet URL and click "Load Data".</p>';
                     
                     // Prepend the message, preserving any existing content
                     infoText.innerHTML = apiKeyMsg + (hasLoadStatus ? existingHTML : '');

@@ -47,7 +47,8 @@ field contains a key, including a saved key. Click it to reveal and edit the key
 then **Hide API Key** to mask it again. Clearing the field hides the button and
 restores masking. Toggling visibility does not change the key or its saved value;
 editing the key saves it when the field loses focus. The field and button remain
-hidden when an API key or proxy is configured by the application.
+hidden when a server-side proxy is configured. A browser-configured key is shown
+masked in the editable field unless a saved user key takes precedence.
 
 ## Getting a Google Sheets API Key
 
